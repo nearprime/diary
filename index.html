@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Professional Diary — Near Prime</title>
+<style>
+:root{--ink:#0a0a0a;--mute:#7a7a7a;--line:#e6e6e6;--panel:#fff;--bg:#fff;--hover:#f6f5f3;--ferrari:#ff2800;--c2:#b2aca1;--c3:#78a5a2;--c5:#c3a572;--c7:#796faa;--r:18px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--line);position:sticky;top:0;height:100vh;padding:34px 26px;display:flex;flex-direction:column;gap:28px;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.brand .dot{color:var(--ferrari)}
+.brand .by{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:400;margin-top:6px}
+nav a{display:flex;justify-content:space-between;align-items:center;padding:7px 0;color:var(--ink);text-decoration:none;font-size:15px}
+nav a .n{color:var(--mute);font-size:13px}
+nav a.on{font-weight:700}
+nav a .ck{width:8px;height:8px;border-radius:50%;background:var(--line)}
+nav a.done .ck{background:var(--c3)}
+.prog{margin-top:auto}
+.prog .l{font-size:13px;color:var(--mute);margin-bottom:8px}
+.bar{height:6px;border-radius:6px;background:var(--hover);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+main{padding:34px 48px 80px;max-width:980px}
+h1{font-size:34px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 26px;max-width:680px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:26px 28px;margin-bottom:24px;scroll-margin-top:24px}
+.card h2{font-size:20px;letter-spacing:-.01em;margin:0 0 4px;display:flex;gap:12px;align-items:baseline}
+.card h2 .num{color:var(--mute);font-weight:400;font-size:15px}
+.card .intro{color:var(--mute);margin:0 0 18px;font-size:14px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+label.f{display:block}
+label.f span,.q>span{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.q>span{color:var(--ink);font-size:15px;margin-bottom:8px}
+input[type=text],input[type=date],textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;outline:none;transition:border-color .15s}
+input:focus,textarea:focus{border-color:var(--ink)}
+textarea{min-height:92px;resize:vertical;line-height:1.5}
+.q{margin-bottom:20px}.q:last-child{margin-bottom:0}
+.purpose p{margin:0 0 10px}.purpose p:last-child{margin:0}
+.dims{border-top:1px solid var(--line);margin-bottom:22px}
+.dim{display:grid;grid-template-columns:200px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.dim b{font-size:15px}.dim .d{color:var(--mute);font-size:14px}
+.sc{display:flex;align-items:center;gap:10px;width:300px}
+.sc .e{font-size:12px;color:var(--mute);width:14px;text-align:center}
+.sc output{width:26px;text-align:right;font-weight:700;font-size:17px;color:var(--mute)}
+.sc.set output{color:var(--ink)}
+.sc .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px;width:18px;padding:0;visibility:hidden}.sc.set .x{visibility:visible}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:22px;background:none;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--line)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid #bdbdbd;margin-top:-7px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid #bdbdbd}
+.sc.set input[type=range]::-webkit-slider-thumb{background:var(--ink);border-color:var(--ink)}
+.sc.set input[type=range]::-moz-range-thumb{background:var(--ink);border-color:var(--ink)}
+.hint{font-style:normal;color:var(--mute);font-size:13px;margin-left:6px}
+.dd{position:relative}
+.ddb{width:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;padding:9px 40px 9px 12px;min-height:46px;cursor:pointer;text-align:left;position:relative}
+.ddb svg{position:absolute;right:16px;top:50%;margin-top:-6px;color:var(--mute)}
+.dd.open .ddb{border-color:var(--ink)}
+.ddb .ph{color:#a3a3a3;padding-left:2px}
+.chip{font-style:normal;background:var(--hover);border-radius:40px;padding:4px 12px;font-size:14px}
+.ddm{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:6px;z-index:5;max-height:330px;overflow:auto;columns:2;column-gap:6px}
+.dd.open .ddm{display:block}
+.ddm label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:14px;break-inside:avoid}
+.ddm label:hover{background:var(--hover)}
+.ddm label.on{font-weight:700}
+.ddm label.dis{color:#b5b5b5;cursor:default}.ddm label.dis:hover{background:none}
+.ddm input{accent-color:var(--ink);margin:0}
+.subh{font-size:15px;font-weight:700;margin:6px 0 14px}
+.traj{border-top:1px solid var(--line)}
+.traj .row{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.traj .row b{font-weight:400;padding-top:10px}
+.traj textarea{min-height:44px}
+.pill{display:inline-block;font-size:12px;border-radius:40px;background:var(--hover);padding:3px 10px;color:var(--mute);margin-left:8px;font-weight:400}
+.actions{position:sticky;bottom:0;background:linear-gradient(transparent,#fff 30%);padding:28px 0 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:40px;padding:10px 18px;cursor:pointer;font-size:14px}
+.btn:hover{background:var(--hover)}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.pri:hover{background:#333}
+.saved{font-size:13px;color:var(--mute);margin-left:auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;border-radius:40px;padding:10px 18px;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.sc{width:100%}.ddm{columns:1}.app{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:24px}nav,.prog{display:none}main{padding:24px 18px 80px}.meta{grid-template-columns:1fr}.dim{grid-template-columns:1fr}.traj .row{grid-template-columns:1fr}.traj .row b{padding-top:0}}
+#printout{display:none}
+@media print{
+  @page{margin:16mm 16mm 18mm}
+  .app,.toast{display:none!important}
+  #printout{display:block;font-size:11pt;line-height:1.45;color:#0a0a0a}
+  #printout .ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #0a0a0a;padding-bottom:10px;margin-bottom:18px}
+  #printout .pt{font-size:22pt;font-weight:700;letter-spacing:-.02em}
+  #printout .ps{color:#7a7a7a;font-size:10pt}
+  #printout .pm{display:flex;gap:22px;font-size:10.5pt}#printout .pm span{display:block;color:#7a7a7a;font-size:8.5pt}
+  #printout section{margin-bottom:16px}
+  #printout h2{font-size:14pt;margin:0 0 8px;break-after:avoid}#printout h2 span{color:#7a7a7a;font-weight:400;font-size:11pt;margin-right:8px}
+  #printout h3{font-size:11pt;margin:10px 0 3px;break-after:avoid}
+  #printout p{margin:0 0 4px;white-space:normal}#printout .na{color:#b5b5b5}
+  #printout table{width:100%;border-collapse:collapse;margin:4px 0 6px}
+  #printout td{border-bottom:1px solid #e6e6e6;padding:5px 8px 5px 0;vertical-align:top}
+  #printout tr{break-inside:avoid}
+  #printout .pd td:first-child{width:38%}#printout .pd .n{width:46px;text-align:right;font-weight:700}
+  #printout .bar{vertical-align:middle}#printout .bar i{display:block;height:6px;border-radius:6px;background:#0a0a0a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printout .pp td:first-child{width:42%;color:#555}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <svg width="46" height="37" viewBox="0 0 40 32" fill="none" aria-hidden="true"><ellipse cx="17" cy="22" rx="15" ry="9" stroke="currentColor" stroke-width="1"/><circle cx="26" cy="11" r="7.5" stroke="currentColor" stroke-width="1"/><path d="M32 11.5 L38.5 10 L37.5 13 Z" stroke="currentColor" stroke-width="1"/><circle cx="29" cy="9" r="1.2" fill="currentColor"/><path d="M5 22 Q9 18 13 21" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="12" y1="30" x2="12" y2="32" stroke="currentColor" stroke-width="1"/><line x1="18" y1="31" x2="18" y2="32" stroke="currentColor" stroke-width="1"/></svg>
+      <div>diary<span class="dot">.</span><span class="by">by Near Prime</span></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="prog"><div class="l" id="progl">0% answered</div><div class="bar"><i id="progb"></i></div></div>
+  </aside>
+  <main>
+    <h1>Professional Diary</h1>
+    <p class="lead">Growth &amp; reflection. Your answers save in this browser as you type, so you can close the page and come back on the same computer. When you're done, click <b>Finish and save as PDF</b> and send the PDF to your manager.</p>
+    <form id="f" autocomplete="off"></form>
+    <div class="actions">
+      <button class="btn pri" type="button" id="pr">Finish and save as PDF</button>
+      <button class="btn" type="button" id="clr">Clear</button>
+      <span class="saved" id="saved"></span>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<div id="printout"></div>
+<script>
+const SECTIONS = [
+  { id: 's1', n: '01', t: 'Contribution & impact', qs: [
+    'What were your most significant contributions during this period?',
+    'Which outcomes are you particularly proud of, and why?',
+    'Where do you believe your contribution had the greatest impact on the projects you support?',
+    'What could you have approached or delivered differently?'] },
+  { id: 's2', n: '02', t: 'Professional reflection', intro: 'Reflect on the following dimensions of your professional practice. Consider what comes naturally to you, what has improved and where you still experience challenges.',
+    dims: [['Ownership','Taking responsibility for outcomes rather than individual tasks'],['Autonomy','Operating independently and exercising sound judgment'],['Reliability','Consistency, accuracy and follow-through'],['Proactivity','Anticipating needs, risks and opportunities'],['Prioritization','Managing competing demands across projects'],['Communication','Clarity, responsiveness and stakeholder management'],['Business understanding','Understanding the context behind operational requests'],['Problem-solving','Identifying problems, exploring solutions and exercising judgment'],['Adaptability','Navigating ambiguity and changing priorities'],['AI & technology adoption','Using technology to improve quality, efficiency and professional capabilities'],['Knowledge management','Structuring, documenting and sharing knowledge'],['Collaboration','Contributing to collective outcomes and supporting others']],
+    picks: ['Which of these capabilities do you consider your strongest?','In which areas have you noticed the most significant improvement?','Which areas require more conscious effort from you?'],
+    qs: ['Are there any recurring patterns in how you work that you would like to change?'] },
+  { id: 's3', n: '03', t: 'Learning & evolution', qs: [
+    'What have you learned during this period?','What can you do independently today that you previously needed support with?','Has your understanding of the projects or businesses you support evolved? How?','Which situations challenged you professionally, and what did you learn from them?','Have you discovered any new tools, methodologies or approaches that improved your work?','What would you approach differently today compared to six months ago?'] },
+  { id: 's4', n: '04', t: 'Professional interests & aspirations', qs: [
+    'Which aspects of your work do you find most intellectually engaging?','Which responsibilities give you the greatest sense of accomplishment?','Which areas would you like to explore or understand more deeply?','Are there responsibilities you would like to gradually take ownership of?','Are there aspects of your current work you would prefer to move away from?','What kind of professional would you like to become over the next 12 months?'] },
+  { id: 's5', n: '05', t: 'Working environment & support', qs: [
+    'What currently enables you to do your best work?','Where would you benefit from greater context, clarity or autonomy?','What knowledge, resources or exposure would support your development?','What could we improve collectively in how we operate at Near Prime?'] },
+  { id: 's6', n: '06', t: 'Growth trajectory', together: true, intro: 'To be discussed and developed together following the individual reflection.',
+    params: ['Primary development priority','Secondary development priority','New area of ownership','Knowledge or expertise to develop','Working practices to strengthen','New experiences or exposure','Expected behavioral or capability change','Evidence of meaningful development','Support from management','Target timeframe','Next development conversation'] },
+  { id: 's7', n: '07', t: 'Personal notes', intro: 'Any additional observations, ideas, questions or professional reflections that you would like to capture for yourself or discuss together.', qs: [''] },
+];
+const KEY = 'np.diary.v2';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let data = {};
+try { data = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+
+function build() {
+  if (!data.date) data.date = new Date().toISOString().slice(0, 10);
+  const ta = (k, ph = '', rows) => `<textarea name="${k}" placeholder="${esc(ph)}"${rows ? ` rows="${rows}"` : ''}>${esc(data[k] || '')}</textarea>`;
+  let h = `<section class="card" id="s0"><h2>About you</h2><p class="intro">So your manager knows whose diary this is.</p><div class="meta">
+    <label class="f"><span>Name</span><input type="text" name="name" value="${esc(data.name || '')}"></label>
+    <label class="f"><span>Reflection period</span><input type="text" name="period" placeholder="e.g. H2 2026" value="${esc(data.period || '')}"></label>
+    <label class="f"><span>Date</span><input type="date" name="date" value="${esc(data.date || new Date().toISOString().slice(0, 10))}"></label></div></section>
+    <section class="card purpose"><h2>Purpose</h2>
+    <p>This is a space for professional reflection rather than formal performance assessment.</p>
+    <p>The objective is to develop a better understanding of your contributions, working practices, professional capabilities and aspirations, and to establish a meaningful direction for your continued growth.</p>
+    <p class="intro" style="margin:0">There are no right or wrong answers. Focus on concrete experiences, observations and examples rather than trying to present an ideal picture of your performance.</p></section>`;
+  for (const s of SECTIONS) {
+    h += `<section class="card" id="${s.id}"><h2><span class="num">${s.n}</span>${esc(s.t)}${s.together ? '<span class="pill">Fill in together with your manager</span>' : ''}</h2>${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ''}`;
+    if (s.dims) {
+      h += `<div class="dims">` + s.dims.map((d, i) => { const k = s.id + '_d' + i; const v = data[k] || ''; return `<div class="dim"><b>${esc(d[0])}</b><span class="d">${esc(d[1])}</span><div class="sc${v ? ' set' : ''}"><span class="e">1</span><input type="range" min="1" max="10" step="1" name="${k}" value="${v || 5}" aria-label="${esc(d[0])}, 1 to 10"><span class="e">10</span><output>${v || '–'}</output><button type="button" class="x" data-x="${k}" aria-label="Clear">×</button></div></div>`; }).join('') + `</div><p class="intro" style="margin:-8px 0 18px">Move the slider: 1 means this needs a lot of work, 10 means it is one of your clear strengths.</p><div class="subh">Reflection prompts</div>` +
+        s.picks.map((q, i) => { const k = s.id + '_k' + i, sel = data[k] || []; return `<div class="q"><span>${esc(q)} <em class="hint">Pick up to 3</em></span><div class="dd" data-k="${k}"><button type="button" class="ddb">${sel.length ? sel.map(x => `<i class="chip">${esc(x)}</i>`).join('') : '<span class="ph">Choose up to 3 capabilities</span>'}<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><div class="ddm">${s.dims.map(d => `<label class="${sel.includes(d[0]) ? 'on' : ''}${!sel.includes(d[0]) && sel.length >= 3 ? ' dis' : ''}"><input type="checkbox" value="${esc(d[0])}"${sel.includes(d[0]) ? ' checked' : ''}${!sel.includes(d[0]) && sel.length >= 3 ? ' disabled' : ''}>${esc(d[0])}</label>`).join('')}</div></div></div>`; }).join('');
+    }
+    if (s.qs) h += s.qs.map((q, i) => `<label class="q">${q ? `<span>${esc(q)}</span>` : ''}${ta(s.id + '_q' + i, '', q ? 3 : 6)}</label>`).join('');
+    if (s.params) h += `<div class="traj">` + s.params.map((p, i) => `<div class="row"><b>${esc(p)}</b>${ta(s.id + '_p' + i, 'Agreed direction', 1)}</div>`).join('') + `</div>`;
+    h += `</section>`;
+  }
+  document.getElementById('f').innerHTML = h;
+  document.getElementById('nav').innerHTML = SECTIONS.map(s => `<a href="#${s.id}" data-s="${s.id}"><span>${esc(s.t)}</span><span class="ck"></span></a>`).join('');
+  document.querySelectorAll('textarea').forEach(grow);
+  progress();
+}
+function grow(t) { t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight + 2, t.rows > 1 ? 92 : 44) + 'px'; }
+let st;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(data)); document.getElementById('saved').textContent = 'Saved in this browser ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+  catch (e) { document.getElementById('saved').textContent = 'Not saved: download before closing'; }
+}
+function progress() {
+  let tot = 0, done = 0;
+  for (const s of SECTIONS) {
+    if (s.together) continue;
+    const keys = [...(s.qs || []).map((_, i) => s.id + '_q' + i), ...(s.dims || []).map((_, i) => s.id + '_d' + i), ...(s.picks || []).map((_, i) => s.id + '_k' + i)];
+    const d = keys.filter(k => Array.isArray(data[k]) ? data[k].length : String(data[k] || '').trim()).length; tot += keys.length; done += d;
+    const a = document.querySelector(`nav a[data-s="${s.id}"]`); if (a) a.classList.toggle('done', d > 0);
+  }
+  const s6 = SECTIONS.find(s => s.together), a6 = document.querySelector(`nav a[data-s="${s6.id}"]`);
+  if (a6) a6.classList.toggle('done', s6.params.some((_, i) => (data[s6.id + '_p' + i] || '').trim()));
+  const p = tot ? Math.round(done / tot * 100) : 0;
+  document.getElementById('progl').textContent = p + '% answered';
+  document.getElementById('progb').style.width = p + '%';
+}
+document.addEventListener('change', e => {
+  const dd = e.target.closest('.dd'); if (!dd) return;
+  const k = dd.dataset.k, sel = [...dd.querySelectorAll('input:checked')].map(i => i.value);
+  data[k] = sel; refreshDD(dd); progress(); save();
+});
+function refreshDD(dd) {
+  const sel = data[dd.dataset.k] || [];
+  dd.querySelector('.ddb').innerHTML = (sel.length ? sel.map(x => `<i class="chip">${esc(x)}</i>`).join('') : '<span class="ph">Choose up to 3 capabilities</span>') + '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+  dd.querySelectorAll('label').forEach(l => { const i = l.querySelector('input'), on = sel.includes(i.value), dis = !on && sel.length >= 3; i.checked = on; i.disabled = dis; l.classList.toggle('on', on); l.classList.toggle('dis', dis); });
+}
+document.addEventListener('input', e => {
+  const t = e.target; if (!t.name) return;
+  if (t.closest('.dd')) return;
+  data[t.name] = t.value; if (t.tagName === 'TEXTAREA') grow(t);
+  if (t.type === 'range') { const w = t.parentElement; w.classList.add('set'); w.querySelector('output').textContent = t.value; }
+  progress(); clearTimeout(st); st = setTimeout(save, 300);
+});
+document.addEventListener('click', e => {
+  if (e.target.type === 'range' && !data[e.target.name]) { const t = e.target; data[t.name] = t.value; t.parentElement.classList.add('set'); t.parentElement.querySelector('output').textContent = t.value; progress(); save(); return; }
+  const x = e.target.closest('[data-x]');
+  if (x) { delete data[x.dataset.x]; const w = x.parentElement; w.classList.remove('set'); w.querySelector('output').textContent = '–'; w.querySelector('input').value = 5; progress(); save(); return; }
+  const db = e.target.closest('.ddb');
+  document.querySelectorAll('.dd.open').forEach(d => { if (!db || d !== db.parentElement) if (!e.target.closest('.dd') || e.target.closest('.dd') !== d) d.classList.remove('open'); });
+  if (db) db.parentElement.classList.toggle('open');
+});
+
+const toast = t => { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); };
+function printout() {
+  const v = k => String(data[k] || '').trim(), P = t => t ? `<p>${esc(t).replace(/\n/g, '<br>')}</p>` : '<p class="na">—</p>';
+  let h = `<div class="ph"><div><div class="pt">Professional Diary</div><div class="ps">Near Prime · Growth &amp; reflection</div></div><div class="pm"><div><span>Name</span>${esc(v('name')) || '—'}</div><div><span>Reflection period</span>${esc(v('period')) || '—'}</div><div><span>Date</span>${esc(v('date')) || '—'}</div></div></div>`;
+  for (const s of SECTIONS) {
+    h += `<section><h2><span>${s.n}</span>${esc(s.t)}</h2>`;
+    if (s.dims) {
+      h += `<table class="pd">` + s.dims.map((d, i) => { const n = +v(s.id + '_d' + i); return `<tr><td>${esc(d[0])}</td><td class="bar">${n ? `<i style="width:${n * 10}%"></i>` : ''}</td><td class="n">${n ? n + '/10' : '—'}</td></tr>`; }).join('') + `</table>`;
+      h += s.picks.map((q, i) => `<h3>${esc(q)}</h3>${P((data[s.id + '_k' + i] || []).join(', '))}`).join('');
+    }
+    if (s.qs) h += s.qs.map((q, i) => (q ? `<h3>${esc(q)}</h3>` : '') + P(v(s.id + '_q' + i))).join('');
+    if (s.params) h += `<table class="pp">` + s.params.map((p, i) => `<tr><td>${esc(p)}</td><td>${esc(v(s.id + '_p' + i)) || ''}</td></tr>`).join('') + `</table>`;
+    h += `</section>`;
+  }
+  document.getElementById('printout').innerHTML = h;
+}
+document.getElementById('pr').onclick = () => {
+  printout(); const t = document.title;
+  document.title = 'Professional Diary - ' + (v0('name') || 'Near Prime') + (v0('period') ? ' - ' + v0('period') : '');
+  setTimeout(() => { window.print(); document.title = t; }, 50);
+};
+const v0 = k => String(data[k] || '').trim();
+window.addEventListener('beforeprint', printout);
+document.getElementById('clr').onclick = () => { if (!confirm('Clear all answers in this browser? Download first if you want to keep them.')) return; data = {}; try { localStorage.removeItem(KEY); } catch (e) {} build(); document.getElementById('saved').textContent = ''; toast('Cleared'); };
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.s === x.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
+build(); SECTIONS.forEach(s => io.observe(document.getElementById(s.id)));
+</script>
+</body>
+</html>
